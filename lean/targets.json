@@ -24,6 +24,30 @@
           "value": "该猜想询问，对简洁的表达式 $(n+\\frac12)\\log 2$ 取下整能否在每个正下标处精确给出最大允许指数。"
         }
       },
+      "review": {
+        "boundary_cases": "The sequence starts at one. At this index, exponent one achieves equality with two and is admissible. The guard makes the equality an obligation only on positive indices.",
+        "correspondence": {
+          "conclusion": "The Lean target asserts the same equality at every positive index. A counterexample to the equality refutes the universal claim.",
+          "correspondence": "The natural supremum represents the integer sequence value. The natural floor of the nonnegative real product using Real.log 2 represents its ordinary integer floor.",
+          "definitions": "The real exponential inequality defines a nonempty bounded set of natural exponents at each positive index. Its maximum is the greatest admissible integer.",
+          "hypotheses": "The index is a natural number at least one. The target uses a weak real inequality and the natural logarithm. Boundedness and nonnegativity follow from the domain.",
+          "reviewer": "site-review-Whgt5eGqAhR8CkFzvH90AgH7XA77sSYAEedGfXNV-jg",
+          "scope": "This target covers the April 2012 floor conjecture. The asymptotic assertion, the first-difference assertions and the archive’s minimality question have distinct coordinates.",
+          "source_statement": "OEIS A175406 NAME and OFFSET give the sequence definition and positive indices. The first FORMULA item dated April 3, 2012 proposes the universal floor identity."
+        },
+        "dependencies": "The frozen target imports Mathlib. The cited disproof uses the fixed upstream declaration and definitional equality after unfolding the sequence definition.",
+        "domains": "The source has positive integer indices and integer exponents. The target uses positive natural indices, natural exponents, a real base and a natural floor.",
+        "evidence": {
+          "audit_sha256": "ce255552388cb3f6d306930d32fda14f82b77d3fbffcb11625fbee8c16c81a3d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c33e0a282f57aedaaed0f57e4994db22684ccd8222549083de14f98a767333b6"
+        },
+        "nonvacuity": "There are positive indices and the zeroth power is admissible at each one. Powers of the base above one eventually exceed two, so the set is bounded.",
+        "preparer": "site-publication-9b14cbe50831d4bd583bb36afd5914a41eca22af",
+        "reviewer": "site-review-Whgt5eGqAhR8CkFzvH90AgH7XA77sSYAEedGfXNV-jg",
+        "source_sha256": "a98fc19c700f0605ad64a5549a44ec89a94f4b475d8fda8ff6e037cdaf149099",
+        "target_digest": "f5f06d841ec0bd25fb7c710f72d4f61d21ea4aa40ef7ce63ac1262ec3c52a7ae"
+      },
       "source": {
         "authors": [
           "Charles R. Greathouse IV"
@@ -34,7 +58,7 @@
         "revision": "9b14cbe50831d4bd583bb36afd5914a41eca22af",
         "sha256": "a98fc19c700f0605ad64a5549a44ec89a94f4b475d8fda8ff6e037cdaf149099"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f5f06d841ec0bd25fb7c710f72d4f61d21ea4aa40ef7ce63ac1262ec3c52a7ae"
     }
   }
