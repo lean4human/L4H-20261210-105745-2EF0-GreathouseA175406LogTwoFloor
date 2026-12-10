@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index one is included. The guard excludes zero from the required equality.",
+      "clause": "positive-index",
+      "conclusion": "Every positive index must satisfy the same equality, independently of its size.",
+      "definitions": "The index n ranges over the sequence beginning at one. The second component of the OEIS offset is metadata.",
+      "dependencies": "The guard uses natural order. The target casts the index to the reals within each numerical expression.",
+      "hypotheses": "The guard supplies the positivity of the sequence index and of the denominator in the base.",
+      "nonvacuity": "The guard is satisfied by one and all greater natural numbers, giving an infinite domain.",
+      "quantifiers": "The universal natural quantifier applies at every n satisfying the guard one less than or equal to n.",
+      "scope_and_credit": "The positive sequence domain comes from OEIS A175406 OFFSET and applies to Greathouse’s original conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to one, exponent one attains two and is admitted. Negative admissible exponents are smaller than zero.",
+      "clause": "greatest-admissible-exponent",
+      "conclusion": "The resulting natural number equals the integer sequence value on the left of the proposed equality.",
+      "definitions": "The sequence value is the greatest admissible integer. Zero is admissible, so the maximum is represented by the bounded natural supremum.",
+      "dependencies": "The encoding uses real exponentiation by a natural exponent and the supremum of a nonempty bounded subset of the naturals.",
+      "hypotheses": "The real base exceeds one and the inequality uses the inclusive cutoff two, as stated in the entry name.",
+      "nonvacuity": "The zeroth power is one, furnishing an element. Powers of a fixed real base above one eventually exceed two, giving an upper bound.",
+      "quantifiers": "For each fixed positive n, the set comprehension ranges over natural exponents k and takes the supremum of that set.",
+      "scope_and_credit": "This definition belongs to the sequence created by Zak Seidov. The formula for the resulting sequence was proposed by Greathouse.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first index is subject to the same ordinary floor identity as every subsequent index.",
+      "clause": "universal-floor-identity",
+      "conclusion": "The registered proposition is the positive universal identity. Its negation answers the conjecture by giving a failing positive index.",
+      "definitions": "The real quantity inside the floor is the product of n plus the real fraction one half and the natural logarithm of two.",
+      "dependencies": "The right side uses Mathlib real logarithm and natural floor. The left side uses the natural order supremum.",
+      "hypotheses": "The required domain is the positive natural indices, with the sequence defined by the inclusive bound in the entry name.",
+      "nonvacuity": "The guard admits index one, and the two numerical expressions are defined throughout the positive domain.",
+      "quantifiers": "The conjecture states the equality for every positive index, which the outer natural quantifier and guard express directly.",
+      "scope_and_credit": "The equation is the second sentence of the first FORMULA item by Charles R. Greathouse IV on April 3, 2012. A later item reports the counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural-floor correspondence applies throughout the allowed domain because the floor argument remains nonnegative.",
+      "clause": "logarithm-and-floor-codomain",
+      "conclusion": "The greatest integer and the ordinary floor have the same numerical values as their natural-number representations in the equality.",
+      "definitions": "Real.log denotes the natural logarithm, also indicated by the entry’s ln code. On nonnegative data the natural floor agrees in value with ordinary floor.",
+      "dependencies": "The explanatory facts follow from the positive index, the real logarithm and the natural and real order structures used in Mathlib.",
+      "hypotheses": "At positive n the real base is greater than one, the exponent zero is admissible, and the product is nonnegative since log of two is positive.",
+      "nonvacuity": "The zeroth power is one, and the real logarithmic product is already well-defined at the first index.",
+      "quantifiers": "At each positive natural index the denominator, exponent set and floor argument refer to the same index.",
+      "scope_and_credit": "These manuscript assumptions explain the Mathlib representation of the original OEIS conjecture and its defining sequence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c33e0a282f57aedaaed0f57e4994db22684ccd8222549083de14f98a767333b6",
+  "repository": "lean4human/L4H-20261210-105745-2EF0-GreathouseA175406LogTwoFloor",
+  "reviewer_operation": "site-review-Whgt5eGqAhR8CkFzvH90AgH7XA77sSYAEedGfXNV-jg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS NAME and OFFSET supply the complete greatest-exponent definition and positive domain. The second sentence of the first FORMULA item states the conjecture in full. The frozen manuscript and Lean preserve the domain, definition, floor argument and universal equality. The later counterexample answers this conjecture. The asymptotic and first-difference assertions and the archival question of minimality have separate statements and coordinates.",
+  "source_digest": "a98fc19c700f0605ad64a5549a44ec89a94f4b475d8fda8ff6e037cdaf149099",
+  "target_id": "proposition"
+}

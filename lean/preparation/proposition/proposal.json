@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$",
+      "id": "positive-index",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $a(n)$ be the greatest integer $k$ such that $(1+1/n)^k\\le 2$.",
+      "id": "greatest-admissible-exponent",
+      "lean_fragment": "sSup {k : ℕ | (1 + 1 / (n : ℝ)) ^ k ≤ 2}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Greathouse conjectured that for every $n\\ge 1$, $$a(n)=\\left\\lfloor\\left(n+\\frac12\\right)\\log 2\\right\\rfloor.$$ Determine whether this identity holds for all positive integers $n$.",
+      "id": "universal-floor-identity",
+      "lean_fragment": "  ∀ n : ℕ, 1 ≤ n →\n    sSup {k : ℕ | (1 + 1 / (n : ℝ)) ^ k ≤ 2} =\n      ⌊((n : ℝ) + 1 / 2) * Real.log 2⌋₊",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The index $n$ is a natural number with $1\\le n$, and $\\log$ is the natural logarithm. Since $1+1/n>1$ and $k=0$ is admissible, the greatest integer is also the greatest nonnegative integer in the defining set. The real expression inside the floor is nonnegative.",
+      "id": "logarithm-and-floor-codomain",
+      "lean_fragment": "⌊((n : ℝ) + 1 / 2) * Real.log 2⌋₊",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9b14cbe50831d4bd583bb36afd5914a41eca22af",
+  "reading": {
+    "en": {
+      "contribution": "This target formalizes the original universal equation with a natural supremum and natural floor. The fixed TrureTuring result refutes the same universal equation.",
+      "credit": "Zak Seidov created the sequence. Charles R. Greathouse IV proposed the formula on April 3, 2012. Per W. Alexandersson reported the counterexample on October 13, 2026. TrureTuring provides the fixed formal certificate.",
+      "motivation": "The conjecture asks whether flooring a simple logarithmic expression gives the exact greatest exponent allowed in the sequence definition at every positive index.",
+      "statement": "For each positive integer $n$, let $a(n)$ be the greatest integer $k$ such that $(1+1/n)^k\\le 2$. Greathouse conjectured that for every $n\\ge 1$, $$a(n)=\\left\\lfloor\\left(n+\\frac12\\right)\\log 2\\right\\rfloor.$$ Determine whether this identity holds for all positive integers $n$.",
+      "title": "Greathouse’s floor-formula conjecture for OEIS A175406"
+    },
+    "zh": {
+      "contribution": "冻结目标用自然数上确界和自然数取下整形式化原始全称等式。固定版本的 TrureTuring 声明否证同一全称等式。",
+      "credit": "Zak Seidov 创建数列。Charles R. Greathouse IV 于 2012 年 4 月 3 日提出公式猜想。Per W. Alexandersson 于 2026 年 10 月 13 日报告反例。TrureTuring 提供固定的形式化否证。",
+      "motivation": "题目询问一个简洁的自然对数表达式取下整后，能否在每个正整数下标处准确给出定义中的最大允许指数。",
+      "statement": "对每个正整数 $n$，设 $a(n)$ 为满足 $(1+1/n)^k\\le 2$ 的最大整数 $k$。Greathouse 猜想，对所有 $n\\ge 1$，均有 $$a(n)=\\left\\lfloor\\left(n+\\frac12\\right)\\log 2\\right\\rfloor.$$ 判断此恒等式是否对所有正整数 $n$ 成立。",
+      "title": "Greathouse 关于 OEIS A175406 的取下整公式猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-105745-2EF0-GreathouseA175406LogTwoFloor",
+  "review_scope": {
+    "boundary_cases": "The sequence starts at one. At this index, exponent one achieves equality with two and is admissible. The guard makes the equality an obligation only on positive indices.",
+    "correspondence": {
+      "conclusion": "The Lean target asserts the same equality at every positive index. A counterexample to the equality refutes the universal claim.",
+      "correspondence": "The natural supremum represents the integer sequence value. The natural floor of the nonnegative real product using Real.log 2 represents its ordinary integer floor.",
+      "definitions": "The real exponential inequality defines a nonempty bounded set of natural exponents at each positive index. Its maximum is the greatest admissible integer.",
+      "hypotheses": "The index is a natural number at least one. The target uses a weak real inequality and the natural logarithm. Boundedness and nonnegativity follow from the domain.",
+      "reviewer": "site-review-Whgt5eGqAhR8CkFzvH90AgH7XA77sSYAEedGfXNV-jg",
+      "scope": "This target covers the April 2012 floor conjecture. The asymptotic assertion, the first-difference assertions and the archive’s minimality question have distinct coordinates.",
+      "source_statement": "OEIS A175406 NAME and OFFSET give the sequence definition and positive indices. The first FORMULA item dated April 3, 2012 proposes the universal floor identity."
+    },
+    "dependencies": "The frozen target imports Mathlib. The cited disproof uses the fixed upstream declaration and definitional equality after unfolding the sequence definition.",
+    "domains": "The source has positive integer indices and integer exponents. The target uses positive natural indices, natural exponents, a real base and a natural floor.",
+    "nonvacuity": "There are positive indices and the zeroth power is admissible at each one. Powers of the base above one eventually exceed two, so the set is bounded.",
+    "preparer": "site-publication-9b14cbe50831d4bd583bb36afd5914a41eca22af",
+    "reviewer": "site-review-Whgt5eGqAhR8CkFzvH90AgH7XA77sSYAEedGfXNV-jg",
+    "source_sha256": "a98fc19c700f0605ad64a5549a44ec89a94f4b475d8fda8ff6e037cdaf149099",
+    "target_digest": "f5f06d841ec0bd25fb7c710f72d4f61d21ea4aa40ef7ce63ac1262ec3c52a7ae"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Charles R. Greathouse IV"
+    ],
+    "locator": "OEIS A175406, NAME, OFFSET (1,3), and the first FORMULA item, dated April 3, 2012 (Charles R. Greathouse IV).",
+    "path": "README.md",
+    "prior_credit": "Zak Seidov created the sequence on May 1, 2010. Charles R. Greathouse IV proposed the floor formula on April 3, 2012. Per W. Alexandersson reported a counterexample in the October 13, 2026 FORMULA item of A175406. TrureTuring’s fixed result formally certifies the same counterexample and refutes the full universal conjecture.",
+    "revision": "9b14cbe50831d4bd583bb36afd5914a41eca22af",
+    "sha256": "a98fc19c700f0605ad64a5549a44ec89a94f4b475d8fda8ff6e037cdaf149099"
+  },
+  "source_digest": "a98fc19c700f0605ad64a5549a44ec89a94f4b475d8fda8ff6e037cdaf149099",
+  "sources": {
+    "README.md": {
+      "sha256": "a98fc19c700f0605ad64a5549a44ec89a94f4b475d8fda8ff6e037cdaf149099"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    sSup {k : ℕ | (1 + 1 / (n : ℝ)) ^ k ≤ 2} =\n      ⌊((n : ℝ) + 1 / 2) * Real.log 2⌋₊\n",
+    "state": "preparing",
+    "target_digest": "f5f06d841ec0bd25fb7c710f72d4f61d21ea4aa40ef7ce63ac1262ec3c52a7ae"
+  },
+  "target_id": "proposition"
+}
