@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-105745-2EF0-GreathouseA175406LogTwoFloor",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ be the greatest integer $k$ such that $(1+1/n)^k\\le 2$. Greathouse conjectured that for every $n\\ge 1$, $$a(n)=\\left\\lfloor\\left(n+\\frac12\\right)\\log 2\\right\\rfloor.$$ Determine whether this identity holds for all positive integers $n$.",
+          "title": "Greathouse’s floor-formula conjecture for OEIS A175406",
+          "value": "This conjecture concerns whether rounding the simple expression $(n+\\frac12)\\log 2$ gives the exact greatest admissible exponent at every index."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，设 $a(n)$ 为满足 $(1+1/n)^k\\le 2$ 的最大整数 $k$。Greathouse 猜想，对所有 $n\\ge 1$，均有 $$a(n)=\\left\\lfloor\\left(n+\\frac12\\right)\\log 2\\right\\rfloor.$$ 判断此恒等式是否对所有正整数 $n$ 成立。",
+          "title": "Greathouse 关于 OEIS A175406 的取下整公式猜想",
+          "value": "该猜想询问，对简洁的表达式 $(n+\\frac12)\\log 2$ 取下整能否在每个正下标处精确给出最大允许指数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Charles R. Greathouse IV"
+        ],
+        "locator": "OEIS A175406, NAME, OFFSET (1,3), and the first FORMULA item, dated April 3, 2012 (Charles R. Greathouse IV).",
+        "path": "README.md",
+        "prior_credit": "Zak Seidov created the sequence on May 1, 2010. Charles R. Greathouse IV proposed the floor formula on April 3, 2012. Per W. Alexandersson reported a counterexample in the October 13, 2026 FORMULA item of A175406. TrureTuring’s fixed result formally certifies the same counterexample and refutes the full universal conjecture.",
+        "revision": "9b14cbe50831d4bd583bb36afd5914a41eca22af",
+        "sha256": "a98fc19c700f0605ad64a5549a44ec89a94f4b475d8fda8ff6e037cdaf149099"
+      },
+      "state": "preparing",
+      "target_digest": "f5f06d841ec0bd25fb7c710f72d4f61d21ea4aa40ef7ce63ac1262ec3c52a7ae"
+    }
+  }
 }
